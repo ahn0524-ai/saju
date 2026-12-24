@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 사주 앱 v10.1 - GitHub Pages 배포용 - 2026-05-22 -->
+<!-- 사주 앱 v10.2 - GitHub Pages 배포용 - 2026-12-24 -->
 <html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -273,8 +273,26 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
   min-height:44px;
 }
 .time-unknown input {
+  /* 전역 input { appearance:none } 때문에 체크박스가 보이지 않던 문제 */
+  -webkit-appearance:checkbox; appearance:auto;
+  flex:none;
   width:20px; height:20px;
   accent-color:var(--skin);
+}
+.form-hint {
+  font-size:11px;
+  line-height:1.6;
+  color:var(--paper-dd);
+  margin-top:8px;
+  word-break:keep-all;
+}
+.privacy-note {
+  font-size:11px;
+  line-height:1.6;
+  color:var(--paper-dd);
+  text-align:center;
+  margin-bottom:12px;
+  word-break:keep-all;
 }
 .gender-grp {
   display:flex; gap:10px;
@@ -636,6 +654,8 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
   line-height:1.85;
   color:var(--paper);
 }
+.premium-content p { margin:0 0 12px; word-break:keep-all; }
+.premium-content p:last-child { margin-bottom:0; }
 .premium-content h4 {
   font-size:13px;
   color:var(--skin);
@@ -1116,7 +1136,7 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
         태어난 그 순간이<br>
         <span class="emph">당신이 어떤 사람인지</span>를<br>
         말해줍니다.
-        <span class="small">자평진전(1776) 원전 7챕터 기반 풀이</span>
+        <span class="small">명리 고전 『자평진전』의 개념을 참고한 풀이</span>
       </div>
       <div class="s1-source">子平真詮 · ZI PING ZHEN QUAN</div>
       <button class="btn-primary" id="btn-start">
@@ -1149,6 +1169,13 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
           <input class="form-field" type="number" id="in-month" placeholder="월" inputmode="numeric">
           <input class="form-field" type="number" id="in-day" placeholder="일" inputmode="numeric">
         </div>
+        <div id="lunar-opts" style="display:none">
+          <label class="time-unknown">
+            <input type="checkbox" id="in-leap">
+            <span>윤달입니다 (예: 윤4월)</span>
+          </label>
+          <div class="form-hint">음력은 중국 기준 음력표로 양력으로 바꿔 계산해요. 한국 음력과 드물게 하루나 한 달이 다를 수 있으니, 결과 화면에 표시되는 양력 날짜를 꼭 확인해 주세요.</div>
+        </div>
       </div>
 
       <div class="form-grp">
@@ -1175,7 +1202,8 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
         </div>
       </div>
 
-      <div class="error-msg" id="err"></div>
+      <div class="privacy-note">입력한 생년월일시·성별과 계산된 명식은 AI 풀이를 만들기 위해 서버로 전송돼요. 이름은 전송되지 않아요.</div>
+      <div class="error-msg" id="err" role="alert"></div>
       <button class="btn-primary" id="btn-submit" style="opacity:1; animation:none;">
         <span class="han">命</span><span>풀이 시작하기</span>
       </button>
@@ -1187,7 +1215,7 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
     <div class="loading-wrap">
       <div class="loading-circle"></div>
       <div class="loading-text">당신의 네 기둥을 세우는 중</div>
-      <div class="loading-sub">자평진전 원리로 분석 중…</div>
+      <div class="loading-sub">만세력으로 계산하는 중…</div>
     </div>
   </div>
 
@@ -1206,7 +1234,7 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
       <p class="section-sub">태어난 연·월·일·시 네 시간이 만든 좌표</p>
       <div class="intro-box">
         붉게 빛나는 글자가 <strong>당신 자신(日干)</strong>이에요.
-        <div class="source-tag">출처: 子平真詮 3장</div>
+        <div class="source-tag">천간·지지 풀이 참고: 子平真詮 「論十干十二支」</div>
       </div>
       <div class="pillars" id="pillars-display"></div>
       <button class="next-btn" id="btn-to-ilgan">다음 — 당신이라는 사람</button>
@@ -1230,7 +1258,7 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
       <div class="quote-box">
         <div class="quote-zh">五阳从气不从势，五阴从势无情义</div>
         <div class="quote-ko">다섯 양간은 기를 따르고 세를 따르지 않으며,<br>다섯 음간은 세를 따르되 정의가 없다.</div>
-        <div class="quote-src">— 子平真詮 3장</div>
+        <div class="quote-src">— 滴天髓 「天干」</div>
       </div>
 
       <div class="traits" id="traits"></div>
@@ -1272,7 +1300,7 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
 
       <div class="intro-box">
         용신이 들어오는 시기에 <strong>인생이 풀립니다</strong>.
-        <div class="source-tag">출처: 子平真詮 10장</div>
+        <div class="source-tag">오행 개수로 어림한 간이 판정이에요 (고전의 격국 용신과는 다릅니다)</div>
       </div>
       <div class="yongsin-box" id="yongsin-box"></div>
 
@@ -10095,12 +10123,14 @@ function getHourGanZhi(dayGan, hour) {
 // 메인 사주 계산 (lunar-javascript 사용)
 function calcSaju(input) {
   var y = input.year, m = input.month, d = input.day;
-  var tm = input.timeUnknown ? 12 : (input.hour || 12);
-  var mn = input.timeUnknown ? 0 : (input.minute || 0);
+  // 시각을 모를 때만 정오로 계산한다. 0시(자정)는 유효한 값이라 `|| 12`로 받으면 정오로 바뀌어 버린다.
+  var tm = input.timeUnknown ? 12 : (input.hour == null ? 12 : input.hour);
+  var mn = input.timeUnknown ? 0 : (input.minute == null ? 0 : input.minute);
 
   var solar;
   if (input.calendar === 'lunar') {
-    var lu = Lunar.fromYmdHms(y, m, d, tm, mn, 0);
+    // 윤달은 음수 월로 넘긴다 (lunar-javascript 규약)
+    var lu = Lunar.fromYmdHms(y, input.leapMonth ? -m : m, d, tm, mn, 0);
     solar = lu.getSolar();
   } else {
     solar = Solar.fromYmdHms(y, m, d, tm, mn, 0);
@@ -10217,14 +10247,112 @@ function calcSaju(input) {
     chongList: chongList,
     zeros: zeros,
     animal: EARTH[pillars.year.zhi].animal,
-    timeUnknown: input.timeUnknown
+    timeUnknown: input.timeUnknown,
+    solar: { year: solar.getYear(), month: solar.getMonth(), day: solar.getDay() },  // 계산에 쓴 양력 날짜
+    luck: calcLuck(ec, input.gender)
   };
 }
 
+// 대운(10년 단위 흐름). 라이브러리 계산값을 그대로 옮긴다.
+// 양년생 남자·음년생 여자는 순행, 그 반대는 역행이고, 생일에서 가까운 절기까지 3일을 1년으로 쳐서 시작 시점을 정한다.
+// 시각을 모르면 정오로 계산하므로 시작 시점이 최대 두 달쯤 어긋날 수 있다.
+function calcLuck(ec, gender) {
+  try {
+    var yun = ec.getYun(gender === 'female' ? 0 : 1);
+    var st = yun.getStartSolar();
+    var dy = yun.getDaYun();
+    var list = [];
+    for (var i = 1; i < dy.length && list.length < 9; i++) {
+      var gz = dy[i].getGanZhi();
+      if (!gz || gz.length !== 2) continue;
+      list.push({ gan: gz.charAt(0), zhi: gz.charAt(1), startYear: st.getYear() + (i - 1) * 10 });
+    }
+    return { forward: yun.isForward(), startYear: st.getYear(), startMonth: st.getMonth(),
+             startDay: st.getDay(), list: list };
+  } catch (e) {
+    return null;
+  }
+}
+
+// 입력칸 문자열 → 정수. 비어 있으면 null, 정수가 아니면 NaN.
+function readIntField(str) {
+  var t = String(str == null ? '' : str).trim();
+  if (t === '') return null;
+  if (!/^\d+$/.test(t)) return NaN;
+  return parseInt(t, 10);
+}
+
+function isIntIn(n, lo, hi) {
+  return typeof n === 'number' && isFinite(n) && Math.floor(n) === n && n >= lo && n <= hi;
+}
+
+// 생년월일시 검증. 문제가 없으면 빈 문자열, 있으면 사용자에게 보여줄 안내 문구를 돌려준다.
+// v: {year, month, day, hour, minute, calendar, leapMonth, timeUnknown}
+function validateBirthInput(v) {
+  var y = v.year, m = v.month, d = v.day;
+  if (!isIntIn(y, 1900, 2050)) return '태어난 해를 1900~2050 사이 숫자로 입력해 주세요.';
+  if (!isIntIn(m, 1, 12)) return '태어난 달을 1~12 사이 숫자로 입력해 주세요.';
+  if (!isIntIn(d, 1, 31)) return '태어난 날을 1~31 사이 숫자로 입력해 주세요.';
+
+  if (v.calendar === 'lunar') {
+    var leap = LunarYear.fromYear(y).getLeapMonth();   // 그 해의 윤달 (없으면 0)
+    if (v.leapMonth && leap !== m) {
+      return leap
+        ? '음력 ' + y + '년의 윤달은 윤' + leap + '월이에요. 윤' + m + '월은 없어요.'
+        : '음력 ' + y + '년에는 윤달이 없어요.';
+    }
+    var lm = LunarMonth.fromYm(y, v.leapMonth ? -m : m);
+    var maxL = lm ? lm.getDayCount() : 30;
+    if (d > maxL) {
+      return '음력 ' + y + '년 ' + (v.leapMonth ? '윤' : '') + m + '월은 ' + maxL + '일까지 있어요.';
+    }
+  } else {
+    var maxS = SolarUtil.getDaysOfMonth(y, m);
+    if (d > maxS) return y + '년 ' + m + '월은 ' + maxS + '일까지 있어요.';
+  }
+
+  if (!v.timeUnknown) {
+    if (!isIntIn(v.hour, 0, 23)) return '태어난 시(0~23)를 입력하거나 "시분을 모릅니다"를 체크해 주세요.';
+    if (v.minute !== null && !isIntIn(v.minute, 0, 59)) return '분은 0~59 사이 숫자로 입력해 주세요.';
+  }
+  return '';
+}
+
 // ============================================================
-// v9: Claude API 호출 시스템 (Cloudflare Worker 경유)
+// AI 풀이 호출 (Cloudflare Worker 경유)
 // ============================================================
 var WORKER_URL = 'https://saju-api.w8v4kghhfs.workers.dev/';
+var API_TIMEOUT_MS = 90000;       // 한 번의 호출을 기다리는 최대 시간
+var CHAT_MAX_CHARS = 500;         // 채팅 질문 길이 제한
+var CHAT_HISTORY_TURNS = 10;      // 서버로 보내는 이전 대화 (질문+답변 쌍) 수
+var CHAT_HISTORY_ITEM_CHARS = 2000;   // 서버가 대화 한 건에서 읽는 최대 길이
+var READING_CONTEXT_CHARS = 1500;     // 서버가 풀이 한 건에서 읽는 최대 길이
+
+// HTML 이스케이프 — 서버·AI·사용자에게서 온 문자열을 화면에 넣기 전에 반드시 거친다
+function escapeHTML(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+// AI가 돌려준 평문을 문단으로 바꾼다. HTML로 해석하지 않고 전부 이스케이프한다.
+function renderTextHTML(text) {
+  var t = String(text == null ? '' : text).replace(/\r\n?/g, '\n').trim();
+  var paras = t.split(/\n{2,}/);
+  var html = '';
+  for (var i = 0; i < paras.length; i++) {
+    var p = paras[i].replace(/^#{1,6}\s+/gm, '').trim();   // 남아 있는 마크다운 제목 기호 제거
+    if (!p) continue;
+    p = escapeHTML(p)
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+    html += '<p>' + p + '</p>';
+  }
+  return html;
+}
 
 // 카테고리별 로딩 메시지
 var LOADING_MSGS = {
@@ -10240,7 +10368,7 @@ function renderLoadingHTML(category) {
   return '<div class="api-loading">' +
          '<div class="api-spinner"></div>' +
          '<div class="api-loading-msg">⏳ Claude AI가 ' + msg + '...</div>' +
-         '<div class="api-loading-sub">3-5초 정도 소요됩니다</div>' +
+         '<div class="api-loading-sub">10~30초쯤 걸릴 수 있어요</div>' +
          '</div>';
 }
 
@@ -10248,48 +10376,118 @@ function renderErrorHTML(category, errMsg) {
   return '<div class="api-error">' +
          '<div class="api-error-icon">⚠️</div>' +
          '<div class="api-error-title">풀이 생성 중 오류가 발생했어요</div>' +
-         '<div class="api-error-msg">' + (errMsg || '알 수 없는 오류') + '</div>' +
-         '<button class="api-retry-btn" data-retry="' + category + '">다시 시도</button>' +
+         '<div class="api-error-msg">' + escapeHTML(errMsg || '알 수 없는 오류') + '</div>' +
+         '<button class="api-retry-btn" data-retry="' + escapeHTML(category) + '">다시 시도</button>' +
          '</div>';
 }
 
-// 단일 호출 함수 — 캐시 확인 → Worker 호출 → 응답 반환
-async function fetchReadingFromAPI(category) {
-  // 캐시 확인 (같은 사주 + 같은 카테고리는 재호출 X)
-  if (state.apiReadings && state.apiReadings[category]) {
-    return state.apiReadings[category];
+// 서버로 보내는 명식 자료. 계산된 사실만 담는다.
+// 이름은 보내지 않는다. 화면의 간이 강약·용신 판정도 보내지 않는다 (검증되지 않은 값이라 AI가 사실로 받아들이면 안 됨).
+function buildChartPayload() {
+  var r = state.result, c = state.calc;
+  if (!r || !c) return null;
+  return {
+    v: 2,
+    gender: c.gender,
+    calendar: c.calendar,
+    leapMonth: c.calendar === 'lunar' && !!c.leapMonth,
+    timeUnknown: !!c.timeUnknown,
+    birth: { year: c.year, month: c.month, day: c.day,
+             hour: c.timeUnknown ? null : c.hour,
+             minute: c.timeUnknown ? null : c.minute },
+    solar: r.solar,
+    pillars: r.pillars,
+    luck: r.luck   // 10년 단위 흐름 (서버는 시작 시점만 쓰고 글자 순서는 다시 계산한다)
+  };
+}
+
+function staleError() {
+  var e = new Error('stale');
+  e.stale = true;
+  return e;
+}
+
+// 진행 중인 호출을 모두 끊는다 (새로 계산하거나 처음으로 돌아갈 때)
+function cancelPending() {
+  var list = state.pending;
+  state.pending = [];
+  for (var i = 0; i < list.length; i++) {
+    try { list[i].abort(); } catch (e) {}
   }
+}
+
+// Worker 호출 공통부.
+// gen: 호출을 시작한 시점의 state.gen. 응답이 왔을 때 값이 달라져 있으면
+//      (그 사이 다른 사주를 계산했거나 처음으로 돌아갔으면) 결과를 버린다.
+async function callWorker(payload, gen) {
+  var ctrl = new AbortController();
+  var timedOut = false;
+  state.pending.push(ctrl);
+  var timer = setTimeout(function() { timedOut = true; ctrl.abort(); }, API_TIMEOUT_MS);
   try {
     var response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        mode: 'reading',  // v10.1: 풀이 모드 명시
-        sajuData: state.result,
-        category: category,
-        ziPingZhenQuanData: null
-      })
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
     });
-    if (!response.ok) {
-      throw new Error('서버 응답 오류 (HTTP ' + response.status + ')');
+    var data = null;
+    try { data = await response.json(); } catch (e) { data = null; }
+    if (gen !== state.gen) throw staleError();
+    if (!response.ok || !data || data.ok === false || data.error) {
+      // 서버가 준 안내 문구가 있으면 그대로 보여준다
+      var msg = (data && typeof data.message === 'string' && data.message) ? data.message : '';
+      throw new Error(msg || ('서버 응답 오류 (HTTP ' + response.status + ')'));
     }
-    var data = await response.json();
-    if (data.error) throw new Error(data.error);
-    if (!data.reading) throw new Error('풀이가 비어있어요');
-
-    // 캐시 저장
-    if (!state.apiReadings) state.apiReadings = {};
-    state.apiReadings[category] = data.reading;
-    return data.reading;
+    return data;
   } catch (error) {
-    console.error('[v10 API 오류]', category, error);
-    // 에러는 캐시하지 않음 — 재시도 시 다시 호출
+    if (error && error.stale) throw error;
+    if (gen !== state.gen) throw staleError();
+    if (error && error.name === 'AbortError') {
+      throw new Error(timedOut ? '응답이 너무 오래 걸려요. 잠시 후 다시 시도해 주세요.' : '요청이 취소됐어요.');
+    }
+    if (error instanceof TypeError) {
+      throw new Error('서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    }
     throw error;
+  } finally {
+    clearTimeout(timer);
+    var idx = state.pending.indexOf(ctrl);
+    if (idx >= 0) state.pending.splice(idx, 1);
   }
+}
+
+// 대화 요청에 함께 보낼 풀이 (서버가 받는 길이만큼만 보낸다)
+function trimmedReadings() {
+  var out = {};
+  Object.keys(state.apiReadings).forEach(function (k) {
+    out[k] = String(state.apiReadings[k]).slice(0, READING_CONTEXT_CHARS);
+  });
+  return out;
+}
+
+// 단일 호출 함수 — 캐시 확인 → Worker 호출 → 풀이 문자열 반환
+async function fetchReadingFromAPI(category) {
+  var gen = state.gen;
+  // 캐시 확인 (같은 사주 + 같은 카테고리는 재호출 X). 캐시는 새로 계산할 때 비운다.
+  if (state.apiReadings[category]) return state.apiReadings[category];
+  var data = await callWorker({
+    mode: 'reading',
+    category: category,
+    chart: buildChartPayload()
+  }, gen);
+  var text = (typeof data.reading === 'string') ? data.reading.trim() : '';
+  if (!text || text === '(빈 응답)') throw new Error('풀이가 비어 있어요. 다시 시도해 주세요.');
+  // 중간에 끊긴 글은 완성된 풀이처럼 보여 주거나 저장하지 않는다
+  if (data.truncated) throw new Error('풀이가 끝까지 만들어지지 않았어요. 다시 시도해 주세요.');
+  // callWorker가 gen을 확인했으므로 여기서는 현재 사주의 풀이임이 보장된다
+  state.apiReadings[category] = text;
+  return text;
 }
 
 // 카드에 API 호출 → 결과 표시 (로딩/에러 처리 포함)
 async function loadReadingIntoCard(category) {
+  var gen = state.gen;
   var card = $('card-' + category);
   if (!card) return;
   var contentEl = card.querySelector('.premium-content');
@@ -10298,8 +10496,11 @@ async function loadReadingIntoCard(category) {
   contentEl.innerHTML = renderLoadingHTML(category);
   try {
     var reading = await fetchReadingFromAPI(category);
-    contentEl.innerHTML = reading;
+    if (gen !== state.gen) return;
+    contentEl.innerHTML = renderTextHTML(reading);
   } catch (error) {
+    if (gen !== state.gen || (error && error.stale)) return;
+    console.error('[풀이 오류]', category, error);
     contentEl.innerHTML = renderErrorHTML(category, error.message);
     // 재시도 버튼 이벤트 부착
     var retryBtn = contentEl.querySelector('[data-retry]');
@@ -10311,18 +10512,35 @@ async function loadReadingIntoCard(category) {
   }
 }
 
+// 다섯 번째 화면에 처음 들어올 때 한 번만 풀이를 불러온다.
+// (계산 직후에 미리 부르면, 그 화면까지 가지 않는 사용자에게도 호출 비용이 든다)
+function ensurePremiumLoaded() {
+  if (!state.result || state.premiumGen === state.gen) return;
+  state.premiumGen = state.gen;
+  var gen = state.gen;
+  // 다섯 호출을 600ms 간격으로 나눠 보낸다 (동시 호출 한도 완화)
+  for (var i = 0; i < PREMIUM.length; i++) {
+    (function(idx, id) {
+      setTimeout(function() {
+        if (gen === state.gen) loadReadingIntoCard(id);
+      }, idx * 600);
+    })(i, PREMIUM[i].id);
+  }
+}
+
 // ============================================================
-// v10: AI 대화 시스템 (질문 1회 = 300원)
+// AI 대화 (질문 1회 = 300원, 현재 테스트 모드)
 // ============================================================
 var CHAT_PRICE_PER_QUESTION = 300;
 
-// 채팅 메시지 추가 (DOM에 직접 삽입)
-function appendChatMessage(role, htmlContent) {
+// 채팅 메시지 추가. safeHTML에는 이스케이프가 끝난 HTML만 넘긴다
+// (사용자 입력은 escapeHTML, AI 답변은 renderTextHTML을 거친 것).
+function appendChatMessage(role, safeHTML) {
   var list = $('chat-messages');
-  if (!list) return;
+  if (!list) return null;
   var div = document.createElement('div');
   div.className = 'chat-msg chat-msg-' + role;  // role: user | assistant | loading | error
-  div.innerHTML = htmlContent;
+  div.innerHTML = safeHTML;
   list.appendChild(div);
   // 자동 스크롤 — 마지막 메시지로
   div.scrollIntoView({behavior:'smooth', block:'end'});
@@ -10351,12 +10569,13 @@ function setChatInputEnabled(enabled) {
 
 // 결제(이미지 클릭) 후 채팅 활성화
 function unlockChat() {
+  if (state.chatPaid) return;
   state.chatPaid = true;
   $('chat-paywall').style.display = 'none';
   $('chat-interface').style.display = 'block';
   setChatInputEnabled(true);
   // 초기 환영 메시지
-  if ((state.chatHistory || []).length === 0) {
+  if (state.chatHistory.length === 0) {
     appendChatMessage('assistant',
       '<p>안녕하세요. 위 다섯 가지 영역의 풀이를 보셨을 텐데, 더 구체적으로 궁금한 점이 있으시면 무엇이든 물어보세요.</p>' +
       '<p style="margin-top:8px;font-size:11px;opacity:0.7;">예시: "지금 직장을 옮기는 게 좋을까요?", "올해 안에 결혼할 가능성이 있나요?", "어떤 사람과 잘 맞나요?"</p>'
@@ -10364,17 +10583,46 @@ function unlockChat() {
   }
 }
 
+// 채팅을 처음 상태(결제 전)로 되돌린다 — 새로 계산하거나 처음으로 돌아갈 때
+function resetChatUI() {
+  state.chatHistory = [];
+  state.chatAskCount = 0;
+  state.chatPaid = false;
+  state.chatBusy = false;
+  state.unlocking = false;
+  var list = $('chat-messages');
+  if (list) list.innerHTML = '';
+  var paywall = $('chat-paywall'), iface = $('chat-interface'), input = $('chat-input');
+  if (paywall) paywall.style.display = '';
+  if (iface) iface.style.display = 'none';
+  if (input) input.value = '';
+  setChatInputEnabled(true);
+  updateChatUsage();
+}
+
+// 이전 사주에 딸린 것(진행 중 호출, 풀이 캐시, 대화)을 모두 정리한다
+function resetSession() {
+  state.gen++;
+  cancelPending();
+  state.apiReadings = {};
+  resetChatUI();
+}
+
 // Worker 채팅 엔드포인트 호출
 async function sendChatMessage(userText) {
-  if (!userText || !userText.trim()) return;
-  if (!state.chatPaid) return;
+  var text = String(userText == null ? '' : userText).trim();
+  if (!text) return;
+  if (!state.chatPaid || state.chatBusy) return;
+  if (text.length > CHAT_MAX_CHARS) {
+    appendChatMessage('error', '<p>질문은 ' + CHAT_MAX_CHARS + '자 이내로 적어 주세요. (지금 ' + text.length + '자)</p>');
+    return;
+  }
+
+  var gen = state.gen;
+  state.chatBusy = true;
 
   // 사용자 메시지 화면에 표시
-  appendChatMessage('user', '<p>' + escapeHTML(userText) + '</p>');
-
-  // 히스토리에 추가 (최근 10턴 유지 — 사용자+어시스턴트 페어 10개 = 20개 메시지)
-  if (!state.chatHistory) state.chatHistory = [];
-  state.chatHistory.push({role:'user', content:userText});
+  appendChatMessage('user', '<p>' + escapeHTML(text).replace(/\n/g, '<br>') + '</p>');
 
   // 로딩 메시지
   var loadingEl = appendChatMessage('loading',
@@ -10385,68 +10633,67 @@ async function sendChatMessage(userText) {
   $('chat-input').value = '';
 
   try {
-    // 최근 10턴(20개 메시지)만 전송 — 비용 통제
-    var recentHistory = state.chatHistory.slice(-20);
+    // 이번 질문은 userMessage로 따로 보내고, history에는 끝난 대화만 넣는다.
+    // history는 질문·답변 쌍으로만 쌓이므로 항상 사용자 발화로 시작한다.
+    var data = await callWorker({
+      mode: 'chat',
+      chart: buildChartPayload(),
+      userMessage: text,
+      history: state.chatHistory.slice(-CHAT_HISTORY_TURNS * 2).map(function (t) {
+        return { role: t.role, content: t.content.slice(0, CHAT_HISTORY_ITEM_CHARS) };
+      }),
+      readings: trimmedReadings()   // 위 다섯 풀이 중 받아 둔 것 (대화의 바탕 자료)
+    }, gen);
 
-    var response = await fetch(WORKER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        mode: 'chat',  // v10: 채팅 모드 구분
-        sajuData: state.result,
-        readings: state.apiReadings,  // 5개 풀이 결과를 컨텍스트로 전달
-        history: recentHistory
-      })
-    });
-
-    if (!response.ok) throw new Error('서버 응답 오류 (HTTP ' + response.status + ')');
-    var data = await response.json();
-    if (data.error) throw new Error(data.error);
-    if (!data.reply) throw new Error('응답이 비어있어요');
+    var reply = (typeof data.reply === 'string') ? data.reply.trim() : '';
+    if (!reply || reply === '(빈 응답)') throw new Error('답변이 비어 있어요. 다시 시도해 주세요.');
+    if (data.truncated) throw new Error('답변이 끝까지 만들어지지 않았어요. 다시 시도해 주세요.');
 
     // 로딩 제거, 어시스턴트 답변 추가
-    loadingEl.remove();
-    appendChatMessage('assistant', data.reply);
+    if (loadingEl) loadingEl.remove();
+    appendChatMessage('assistant', renderTextHTML(reply));
 
-    // 히스토리에 답변 추가
-    state.chatHistory.push({role:'assistant', content:data.reply});
+    // 성공한 질문·답변만 히스토리에 쌓는다 (실패한 질문이 남아 다음 요청 형식을 깨지 않도록)
+    state.chatHistory.push({role:'user', content:text}, {role:'assistant', content:reply});
 
     // 사용 횟수 증가 + UI 업데이트
     state.chatAskCount = (state.chatAskCount || 0) + 1;
     updateChatUsage();
 
   } catch (error) {
-    console.error('[v10 채팅 오류]', error);
-    loadingEl.remove();
+    if (gen !== state.gen || (error && error.stale)) return;
+    console.error('[채팅 오류]', error);
+    if (loadingEl) loadingEl.remove();
     appendChatMessage('error',
       '<p>⚠️ 답변을 불러오지 못했어요</p>' +
       '<p style="font-size:11px;opacity:0.7;">' + escapeHTML(error.message) + '</p>'
     );
+    // 보내지 못한 질문은 입력창에 되돌려 놓는다
+    if (!$('chat-input').value) $('chat-input').value = text;
   } finally {
-    setChatInputEnabled(true);
-    $('chat-input').focus();
+    if (gen === state.gen) {
+      state.chatBusy = false;
+      setChatInputEnabled(true);
+      $('chat-input').focus();
+    }
   }
-}
-
-// HTML 이스케이프 (사용자 입력 XSS 방어)
-function escapeHTML(s) {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }
 
 
 var state = {
-  apiReadings: {},      // v9: 5개 카테고리 풀이 캐시
-  chatHistory: [],      // v10: 채팅 히스토리 (role/content 페어)
-  chatAskCount: 0,      // v10: 누적 질문 횟수
-  chatPaid: false,      // v10: 결제 완료 여부 (이미지 클릭 후 true)
+  gen: 0,               // 계산·초기화할 때마다 올라가는 세대 번호. 늦게 도착한 이전 응답을 걸러낸다
+  premiumGen: -1,       // 다섯 풀이를 불러오기 시작한 세대
+  pending: [],          // 진행 중인 호출의 AbortController
+  apiReadings: {},      // 5개 카테고리 풀이 캐시 (현재 사주 것만)
+  chatHistory: [],      // 채팅 히스토리 (성공한 질문·답변 쌍)
+  chatAskCount: 0,      // 누적 질문 횟수
+  chatPaid: false,      // 결제 완료 여부 (이미지 클릭 후 true)
+  chatBusy: false,      // 답변을 기다리는 중
+  unlocking: false,     // 결제 카드 눌림 처리 중
   input: {name:'', year:null, month:null, day:null,
           hour:null, minute:null,
-          calendar:'solar', timeUnknown:false, gender:'male'},
+          calendar:'solar', leapMonth:false, timeUnknown:false, gender:'male'},
+  calc: null,           // 현재 결과를 계산할 때 쓴 입력값 사본
   result: null,
   currentScreen: 's1'
 };
@@ -10484,6 +10731,9 @@ function setCal(c) {
   state.input.calendar = c;
   $('cal-solar').classList.toggle('active', c === 'solar');
   $('cal-lunar').classList.toggle('active', c === 'lunar');
+  // 윤달 선택은 음력일 때만 보인다
+  $('lunar-opts').style.display = c === 'lunar' ? 'block' : 'none';
+  if (c !== 'lunar') $('in-leap').checked = false;
 }
 function setGender(g) {
   state.input.gender = g;
@@ -10503,27 +10753,43 @@ function toggleUnknown() {
 function submitForm() {
   var err = $('err');
   err.textContent = '';
-  var name = $('in-name').value.trim() || '익명';
-  var y = parseInt($('in-year').value);
-  var m = parseInt($('in-month').value);
-  var d = parseInt($('in-day').value);
-  var h = parseInt($('in-hour').value);
-  var min = parseInt($('in-minute').value);
-
-  if (!y || y < 1900 || y > 2050) { err.textContent = '년도 (1900-2050)'; return; }
-  if (!m || m < 1 || m > 12) { err.textContent = '월 (1-12)'; return; }
-  if (!d || d < 1 || d > 31) { err.textContent = '일'; return; }
-  if (!state.input.timeUnknown && (isNaN(h) || h < 0 || h > 23)) {
-    err.textContent = '시 입력 또는 "시분 모름" 체크'; return;
+  // 브라우저가 입력 화면을 되살린 경우에도 체크박스에 보이는 상태를 그대로 따른다
+  toggleUnknown();
+  // 숫자 칸에 숫자가 아닌 글자가 섞이면 브라우저가 빈 값으로 돌려주므로 따로 확인한다
+  var numFields = [['in-year', '태어난 해'], ['in-month', '태어난 달'], ['in-day', '태어난 날'], ['in-hour', '태어난 시'], ['in-minute', '분']];
+  for (var i = 0; i < numFields.length; i++) {
+    var f = $(numFields[i][0]);
+    if (!f.disabled && f.validity && f.validity.badInput) {
+      err.textContent = numFields[i][1] + ' 칸에는 숫자만 입력해 주세요.';
+      return;
+    }
   }
+  var name = $('in-name').value.trim() || '익명';
+  var v = {
+    year: readIntField($('in-year').value),
+    month: readIntField($('in-month').value),
+    day: readIntField($('in-day').value),
+    hour: readIntField($('in-hour').value),
+    minute: readIntField($('in-minute').value),
+    calendar: state.input.calendar,
+    leapMonth: state.input.calendar === 'lunar' && $('in-leap').checked,
+    timeUnknown: state.input.timeUnknown
+  };
+
+  var msg = validateBirthInput(v);
+  if (msg) { err.textContent = msg; return; }
 
   state.input.name = name;
-  state.input.year = y;
-  state.input.month = m;
-  state.input.day = d;
-  if (!state.input.timeUnknown) {
-    state.input.hour = h;
-    state.input.minute = isNaN(min) ? 0 : min;
+  state.input.year = v.year;
+  state.input.month = v.month;
+  state.input.day = v.day;
+  state.input.leapMonth = v.leapMonth;
+  if (v.timeUnknown) {
+    state.input.hour = null;
+    state.input.minute = null;
+  } else {
+    state.input.hour = v.hour;
+    state.input.minute = v.minute === null ? 0 : v.minute;
   }
 
   goto('loading');
@@ -10531,18 +10797,23 @@ function submitForm() {
 }
 
 function runCalc() {
+  // 계산에 쓴 입력값을 사본으로 고정해 둔다 (이후 입력 화면에서 값을 바꿔도 결과 화면과 어긋나지 않게)
+  var snapshot = {};
+  for (var k in state.input) snapshot[k] = state.input[k];
+  var result;
   try {
-    state.result = calcSaju(state.input);
-    state.apiReadings = {};  // v9: 새 사주 계산 시 API 캐시 초기화
-    state.chatHistory = [];   // v10: 채팅 히스토리 초기화
-    state.chatAskCount = 0;   // v10: 질문 횟수 초기화
-    state.chatPaid = false;   // v10: 결제 상태 초기화
-    renderAll();
-    goto('s-pillars');
+    result = calcSaju(snapshot);
   } catch (e) {
-    alert('계산 오류: ' + e.message);
+    console.error('[계산 오류]', e);
     goto('input');
+    $('err').textContent = '계산하지 못했어요. 입력한 날짜와 시각을 다시 확인해 주세요.';
+    return;
   }
+  resetSession();   // 이전 사주의 진행 중 호출·풀이 캐시·대화를 모두 정리
+  state.calc = snapshot;
+  state.result = result;
+  renderAll();
+  goto('s-pillars');
 }
 
 function renderAll() {
@@ -10555,12 +10826,15 @@ function renderAll() {
 }
 
 function renderHeader() {
-  var r = state.result, i = state.input;
-  var dt = i.year + '.' + pad(i.month) + '.' + pad(i.day);
+  var r = state.result, i = state.calc;
+  var isLunar = i.calendar === 'lunar';
+  var dt = i.year + '.' + (isLunar && i.leapMonth ? '윤' : '') + pad(i.month) + '.' + pad(i.day);
   var tm = i.timeUnknown ? ' 時미상' : (' ' + pad(i.hour) + ':' + pad(i.minute));
-  var cal = i.calendar === 'solar' ? '양' : '음';
+  var cal = isLunar ? '음' : '양';
+  // 음력 입력은 실제 계산에 쓴 양력 날짜를 함께 보여 준다 (사용자가 직접 확인할 수 있게)
+  var conv = isLunar ? ' (양력 ' + r.solar.year + '.' + pad(r.solar.month) + '.' + pad(r.solar.day) + ')' : '';
   $('hdr-name').textContent = i.name + ' 님 (' + r.animal + '띠)';
-  $('hdr-meta').textContent = cal + ' ' + dt + tm;
+  $('hdr-meta').textContent = cal + ' ' + dt + tm + conv;
   $('time-warning').style.display = r.timeUnknown ? 'block' : 'none';
 }
 function pad(n) { return String(n).padStart(2,'0'); }
@@ -10671,17 +10945,17 @@ function renderYongsin() {
     for (var k = 0; k < r.hapList.length; k++) {
       var hh = r.hapList[k];
       ph += '<div class="pattern-row"><strong>천간합</strong> · ' + hh.gan1 + '+' + hh.gan2 + ' → ' + hh.result +
-            '<br>' + posKo[hh.from] + '와 ' + posKo[hh.to] + '의 천간 합 (자평진전 6장)</div>';
+            '<br>' + posKo[hh.from] + '와 ' + posKo[hh.to] + '의 천간 합 (子平真詮 「論十干配合性情」)</div>';
     }
   }
   if (r.chongList.length) {
     for (var m = 0; m < r.chongList.length; m++) {
       var cc = r.chongList[m];
       ph += '<div class="pattern-row"><strong>지지충</strong> · ' + cc.zhi1 + '↔' + cc.zhi2 +
-            '<br>' + posKo[cc.from] + '와 ' + posKo[cc.to] + '의 지지 충돌 (자평진전 9장)</div>';
+            '<br>' + posKo[cc.from] + '와 ' + posKo[cc.to] + '의 지지 충돌 (子平真詮 「論刑沖會合解法」)</div>';
     }
   }
-  if (!ph) ph = '<div class="pattern-row empty">감지된 합·충 없음 · 균형 사주</div>';
+  if (!ph) ph = '<div class="pattern-row empty">감지된 천간합·지지충 없음</div>';
   $('pattern-list').innerHTML = ph;
 }
 
@@ -10693,7 +10967,7 @@ var PREMIUM = [
   {id:'health', title:'건강 운', han:'健 康', num:'5-5'}
 ];
 
-// v10: 5개 영역 모두 잠금 없이 표시, 진입 시 자동 동시 호출
+// 다섯 영역 카드를 그린다. 풀이 호출은 이 화면에 처음 들어올 때 시작한다 (ensurePremiumLoaded)
 function renderPremium() {
   var h = '';
   for (var k = 0; k < PREMIUM.length; k++) {
@@ -10708,16 +10982,6 @@ function renderPremium() {
          '</div></div></div>';
   }
   $('premium-cards').innerHTML = h;
-
-  // v10.1: 5개 카테고리를 600ms 간격으로 stagger 호출
-  // 동시에 5개 쏘면 Cloudflare Worker 무료 플랜 동시 처리 한도(30초 타임아웃)에 걸림
-  // 600ms 간격이면 첫 호출이 5초 안에 끝났을 때 다음 호출이 자연스럽게 이어짐
-  // 5개 모두 끝나는 데 약 7~10초 (사용자 체감 OK, 안정성 확보)
-  for (var i = 0; i < PREMIUM.length; i++) {
-    (function(idx, id) {
-      setTimeout(function() { loadReadingIntoCard(id); }, idx * 600);
-    })(i, PREMIUM[i].id);
-  }
 }
 
 // ============================================================
@@ -10730,8 +10994,14 @@ function bindEvents() {
   $('btn-to-ilgan').addEventListener('click', function(){ goto('s-ilgan'); });
   $('btn-to-ohaeng').addEventListener('click', function(){ goto('s-ohaeng'); });
   $('btn-to-yongsin').addEventListener('click', function(){ goto('s-yongsin'); });
-  $('btn-to-premium').addEventListener('click', function(){ goto('s-premium'); });
-  $('btn-restart').addEventListener('click', function(){ goto('s1'); });
+  $('btn-to-premium').addEventListener('click', function(){
+    goto('s-premium');
+    ensurePremiumLoaded();
+  });
+  $('btn-restart').addEventListener('click', function(){
+    resetSession();   // 진행 중 호출을 끊고 대화를 비운다
+    goto('s1');
+  });
 
   // 입력 폼
   $('cal-solar').addEventListener('click', function(){ setCal('solar'); });
@@ -10739,24 +11009,36 @@ function bindEvents() {
   $('g-male').addEventListener('click', function(){ setGender('male'); });
   $('g-female').addEventListener('click', function(){ setGender('female'); });
   $('in-unknown').addEventListener('change', toggleUnknown);
+  // 뒤로 가기·새로 고침으로 브라우저가 체크 상태만 되살린 경우를 맞춘다
+  window.addEventListener('pageshow', toggleUnknown);
 
-  // v10: 채팅 카드 클릭 → 결제 시뮬레이션 후 채팅 활성화
+  // 채팅 카드 → 결제 시뮬레이션 후 채팅 활성화.
+  // click만 쓴다. touchend를 같이 걸면 한 번 누를 때 두 번 실행되고, 스크롤하다 손을 떼도 실행된다.
   var chatCard = $('chat-paywall-card');
   if (chatCard) {
     var cardHandler = function(e) {
-      e.preventDefault();
+      if (e) e.preventDefault();
+      if (state.chatPaid || state.unlocking) return;
+      state.unlocking = true;
+      var gen = state.gen;
       // 살짝 누르는 피드백
       chatCard.classList.add('pressed');
       setTimeout(function() {
         chatCard.classList.remove('pressed');
+        if (gen !== state.gen) return;   // 그 사이 처음으로 돌아갔으면 무시
+        state.unlocking = false;
         unlockChat();
       }, 400);
     };
+    chatCard.setAttribute('role', 'button');
+    chatCard.setAttribute('tabindex', '0');
     chatCard.addEventListener('click', cardHandler);
-    chatCard.addEventListener('touchend', cardHandler);
+    chatCard.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') cardHandler(e);
+    });
   }
 
-  // v10: 채팅 전송 버튼
+  // 채팅 전송 버튼
   var sendBtn = $('chat-send');
   if (sendBtn) {
     sendBtn.addEventListener('click', function() {
@@ -10765,10 +11047,12 @@ function bindEvents() {
     });
   }
 
-  // v10: 채팅 입력창 Enter 키 (Shift+Enter는 줄바꿈)
+  // 채팅 입력창 Enter 키 (Shift+Enter는 줄바꿈)
   var chatInput = $('chat-input');
   if (chatInput) {
     chatInput.addEventListener('keydown', function(e) {
+      // 한글 조합 중의 Enter는 글자 확정이므로 전송하지 않는다
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         sendChatMessage(chatInput.value);
