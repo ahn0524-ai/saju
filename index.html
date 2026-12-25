@@ -1193,7 +1193,7 @@ input { font-family:inherit; -webkit-appearance:none; appearance:none; border-ra
       <div class="form-grp">
         <label class="form-lbl">성별 <span class="han">性</span></label>
         <div class="gender-grp">
-          <button class="gender-btn active" id="g-male">
+          <button class="gender-btn" id="g-male">
             <span>남자</span><small>乾</small>
           </button>
           <button class="gender-btn" id="g-female">
@@ -10692,7 +10692,7 @@ var state = {
   unlocking: false,     // 결제 카드 눌림 처리 중
   input: {name:'', year:null, month:null, day:null,
           hour:null, minute:null,
-          calendar:'solar', leapMonth:false, timeUnknown:false, gender:'male'},
+          calendar:'solar', leapMonth:false, timeUnknown:false, gender:null},   // 성별은 10년 흐름의 방향을 정하므로 기본값 없이 직접 고르게 한다
   calc: null,           // 현재 결과를 계산할 때 쓴 입력값 사본
   result: null,
   currentScreen: 's1'
@@ -10778,6 +10778,10 @@ function submitForm() {
 
   var msg = validateBirthInput(v);
   if (msg) { err.textContent = msg; return; }
+  if (state.input.gender !== 'male' && state.input.gender !== 'female') {
+    err.textContent = '성별을 선택해 주세요. (10년 단위 운의 방향이 성별에 따라 달라져요)';
+    return;
+  }
 
   state.input.name = name;
   state.input.year = v.year;
@@ -10833,7 +10837,7 @@ function renderHeader() {
   var cal = isLunar ? '음' : '양';
   // 음력 입력은 실제 계산에 쓴 양력 날짜를 함께 보여 준다 (사용자가 직접 확인할 수 있게)
   var conv = isLunar ? ' (양력 ' + r.solar.year + '.' + pad(r.solar.month) + '.' + pad(r.solar.day) + ')' : '';
-  $('hdr-name').textContent = i.name + ' 님 (' + r.animal + '띠)';
+  $('hdr-name').textContent = i.name + ' 님 (' + r.animal + '띠 · ' + (i.gender === 'female' ? '여' : '남') + ')';
   $('hdr-meta').textContent = cal + ' ' + dt + tm + conv;
   $('time-warning').style.display = r.timeUnknown ? 'block' : 'none';
 }

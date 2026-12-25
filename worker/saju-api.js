@@ -211,6 +211,7 @@ function buildFactSheet(chart, today) {
   L.push('[기본]');
   L.push('- 오늘: ' + today.y + '년 ' + today.m + '월 ' + today.d + '일');
   if (chart.gender) L.push('- 성별: ' + (chart.gender === 'male' ? '남성' : '여성'));
+  else L.push('- 성별: 자료 없음 (배우자·자녀에 해당하는 기운을 성별로 단정하지 말 것. 10년 단위 흐름도 계산하지 못함)');
   if (chart.solar) {
     const s = chart.solar;
     let age = today.y - s.y - ((today.m < s.m || (today.m === s.m && today.d < s.d)) ? 1 : 0);
